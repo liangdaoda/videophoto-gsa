@@ -1,0 +1,24 @@
+import {
+  defineConfig,
+  presetUno,
+  presetAttributify,
+  presetIcons,
+} from 'unocss'
+
+export default defineConfig({
+  presets: [
+    presetUno(),
+    presetAttributify(),
+    presetIcons(),
+  ],
+  preflights: [
+    {
+      getCSS: () => `
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #888; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #555; }
+      `
+    }
+  ]
+})
